@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>💰 Finance Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── Sidebar ───────────────────────────── -->
+  <aside class="sidebar">
+    <div class="logo">💰 FinTrack</div>
+    <nav>
+      <a href="#" class="nav-link active" onclick="showSection('dashboard')">📊 Dashboard</a>
+      <a href="#" class="nav-link"        onclick="showSection('add')">➕ Add Expense</a>
+      <a href="#" class="nav-link"        onclick="showSection('history')">📋 History</a>
+      <a href="#" class="nav-link"        onclick="showSection('charts')">📈 Charts</a>
+    </nav>
+    <div class="sidebar-footer">User ID: <strong id="uid-display">1</strong></div>
+  </aside>
+
+  <!-- ── Main Content ──────────────────────── -->
+  <main class="main">
+
+    <!-- Top Bar -->
+    <header class="topbar">
+      <h2 id="page-title">Dashboard</h2>
+      <div class="topbar-right">
+        <span id="current-date"></span>
+      </div>
+    </header>
+
+    <!-- ── SECTION: Dashboard ── -->
+    <section id="section-dashboard" class="section active">
+      <div class="stats-grid">
+        <div class="stat-card blue">
+          <div class="stat-icon">💸</div>
+          <div>
+            <p class="stat-label">Total Spent</p>
+            <h3 class="stat-value" id="stat-total">₹0</h3>
+          </div>
+        </div>
+        <div class="stat-card purple">
+          <div class="stat-icon">📊</div>
+          <div>
+            <p class="stat-label">Avg Expense</p>
+            <h3 class="stat-value" id="stat-avg">₹0</h3>
+          </div>
+        </div>
+        <div class="stat-card pink">
+          <div class="stat-icon">🔺</div>
+          <div>
+            <p class="stat-label">Highest Expense</p>
+            <h3 class="stat-value" id="stat-max">₹0</h3>
+          </div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-icon">🔻</div>
+          <div>
+            <p class="stat-label">Lowest Expense</p>
+            <h3 class="stat-value" id="stat-min">₹0</h3>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category breakdown table -->
+      <div class="card">
+        <h3 class="card-title">📂 Category Breakdown</h3>
+        <table class="data-table" id="category-table">
+          <thead>
+            <tr><th>Category</th><th>Total Spent</th><th>Share</th></tr>
+          </thead>
+          <tbody id="category-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ── SECTION: Add Expense ── -->
+    <section id="section-add" class="section">
+      <div class="card form-card">
+        <h3 class="card-title">➕ Add New Expense</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Category</label>
+            <select id="category">
+              <option value="">-- Select Category --</option>
+              <option>Food</option>
+              <option>Travel</option>
+              <option>Bills</option>
+              <option>Shopping</option>
+              <option>Health</option>
+              <option>Entertainment</option>
+              <option>Education</option>
+              <option>Others</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Amount (₹)</label>
+            <input type="number" id="amount" placeholder="e.g. 500" min="1" />
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <input type="text" id="description" placeholder="e.g. Lunch with team" />
+          </div>
+          <div class="form-group">
+            <label>Date</label>
+            <input type="date" id="expense-date" />
+          </div>
+        </div>
+        <button class="btn-primary" onclick="addExpense()">Add Expense ✅</button>
+        <div id="form-msg" class="form-msg"></div>
+      </div>
+    </section>
+
+    <!-- ── SECTION: History ── -->
+    <section id="section-history" class="section">
+      <div class="card">
+        <div class="card-header-row">
+          <h3 class="card-title">📋 Expense History</h3>
+          <button class="btn-outline" onclick="loadHistory()">🔄 Refresh</button>
+        </div>
+        <table class="data-table" id="history-table">
+          <thead>
+            <tr>
+              <th>#</th><th>Date</th><th>Category</th>
+              <th>Description</th><th>Amount</th><th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="history-tbody">
+            <tr><td colspan="6" style="text-align:center;color:#aaa;">Click Refresh to load</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ── SECTION: Charts ── -->
+    <section id="section-charts" class="section">
+      <div class="card">
+        <div class="card-header-row">
+          <h3 class="card-title">📈 Spending Analytics</h3>
+          <button class="btn-primary" onclick="loadChart()">Generate Charts 🚀</button>
+        </div>
+        <div id="chart-loading" class="chart-loading" style="display:none;">
+          ⏳ Generating charts with Matplotlib...
+        </div>
+        <img id="chart-img" class="chart-img" alt="Charts will appear here" />
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
